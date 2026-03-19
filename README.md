@@ -1,3 +1,4 @@
+
 # Readability Checker
 
 > A fast, lightweight readability analysis tool built for real-world content workflows.
@@ -13,7 +14,7 @@ A lightweight, GitHub-ready Flask application for analyzing readability, grade l
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 ### Main Interface
 ![Main UI](assets/screenshots/readability_overview.jpg)
@@ -37,11 +38,11 @@ A lightweight, GitHub-ready Flask application for analyzing readability, grade l
 Readability Checker is designed for writers, marketers, developers, SEO teams, and content editors who need quick readability feedback without installing a heavyweight NLP or machine-learning stack.
 
 The app:
-- Cleans pasted HTML
-- Scores readability using pure Python formulas
-- Calculates structural metrics
-- Estimates reading time
-- Generates a lightweight extractive summary
+- cleans pasted HTML
+- scores readability using pure Python formulas
+- calculates structural metrics
+- estimates reading time
+- generates a lightweight extractive summary
 
 All of this runs locally with minimal dependencies.
 
@@ -56,7 +57,7 @@ All of this runs locally with minimal dependencies.
 - View Gunning Fog, Coleman-Liau, SMOG, and ARI scores
 - See word, sentence, syllable, character, and read-time counts
 - Get fast interpretive guidance for copy simplification
-- Generate a lightweight extractive summary (no AI model required)
+- Generate a lightweight extractive summary with no large-model dependencies
 - Clean black + `#00cc66` interface
 - Load sample text, clear input, and copy results instantly
 
@@ -82,9 +83,9 @@ This rebuild removes heavy NLP dependencies and avoids large model downloads.
 - No external APIs
 
 All readability scoring is implemented directly in Python, making the app:
-- Faster to install
-- Easier to run
-- More stable across environments
+- faster to install
+- easier to run
+- more stable across environments
 
 ---
 
@@ -101,11 +102,9 @@ python app.py
 
 Open:
 
-```
+```text
 http://127.0.0.1:5004
 ```
-
----
 
 ### macOS / Linux
 
@@ -120,7 +119,7 @@ python app.py
 
 ## Project Structure
 
-```
+```text
 readability-checker/
 ├── app.py
 ├── requirements.txt
@@ -145,30 +144,30 @@ readability-checker/
 2. Paste plain text or HTML into the editor
 3. Click **Analyze text**
 4. Review:
-   - Readability scores
-   - Structural metrics
-   - Summary
-   - Writing guidance
+   - readability scores
+   - structural metrics
+   - summary
+   - writing guidance
 5. Copy results as needed
 
 ---
 
-## Recommended GitHub package contents
+## Recommended GitHub / Gitea package contents
 
 Commit only the application files:
 
-- app.py
-- requirements.txt
-- README.md
-- LICENSE
-- templates/
-- static/
-- assets/
-- .gitignore
+- `app.py`
+- `requirements.txt`
+- `README.md`
+- `LICENSE`
+- `templates/`
+- `static/`
+- `assets/`
+- `.gitignore`
 
-Do NOT commit:
-- venv/
-- __pycache__/
+Do not commit:
+- `venv/`
+- `__pycache__/`
 
 ---
 
