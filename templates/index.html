@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magoo Readability</title>
+    <meta name="description" content="Analyze readability, grade level, sentence complexity, and content clarity with Magoo Readability, a lightweight Flask-based readability checker.">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/" class="brand-mark" aria-label="Magoo Readability home">
+                <img
+                    src="{{ url_for('static', filename='images/magoo_logo.png') }}"
+                    alt="Magoo Readability logo"
+                    class="nav-logo"
+                >
+            </a>
+
+            <div class="topbar-badges" aria-label="Brand highlights">
+                <span>Pure Python</span>
+                <span>Fast local analysis</span>
+                <span>HTML cleanup</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero card">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Clarity-first writing analysis</p>
+                    <h1 class="hero-brand-title">Magoo Readability</h1>
+                    <p class="hero-subtitle">Smart readability insights for modern content</p>
+
+                    <h2 class="hero-title">Make your writing easier to read, understand, and perform</h2>
+
+                    <p class="lead">
+                        Magoo Readability helps writers, marketers, developers, and SEO teams understand how easy text is to read before it goes live.
+                        Paste plain text or HTML to measure reading difficulty, estimate grade level, review sentence complexity, and generate a quick summary from the cleaned content.
+                    </p>
+
+                    <div class="hero-badges" aria-label="Tool highlights">
+                        <span>Pure Python scoring</span>
+                        <span>HTML cleanup</span>
+                        <span>Fast local analysis</span>
+                        <span>Actionable writing feedback</span>
+                    </div>
+                </div>
+
+                <aside class="hero-panel" aria-label="Quick highlights">
+                    <h3>What this tool gives you</h3>
+                    <ul class="panel-list">
+                        <li><span>Fast install</span><span class="panel-pill">Simple requirements</span></li>
+                        <li><span>Clean text input</span><span class="panel-pill">Plain text or HTML</span></li>
+                        <li><span>Useful scoring</span><span class="panel-pill">Readability + structure</span></li>
+                        <li><span>Quick output</span><span class="panel-pill">Summary + guidance</span></li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section class="tool-overview-grid">
+            <article class="card overview-card">
+                <p class="eyebrow">What this tool does</p>
+                <h2>Built for clear, practical writing decisions</h2>
+                <p>
+                    Use this tool to review blog posts, landing pages, product descriptions, documentation, email copy, and other written content.
+                    It gives you fast readability feedback so you can simplify wording, reduce sentence length, and make copy easier for real readers to scan.
+                </p>
+            </article>
+
+            <article class="card overview-card">
+                <p class="eyebrow">What you get</p>
+                <h2>Metrics that are actually useful</h2>
+                <ul class="feature-list">
+                    <li>Flesch Reading Ease and Flesch-Kincaid Grade</li>
+                    <li>Gunning Fog, Coleman-Liau, SMOG, and ARI</li>
+                    <li>Word, sentence, syllable, and read-time counts</li>
+                    <li>Quick guidance and a lightweight extractive summary</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="card">
+            <form action="/" method="POST" novalidate>
+                <label for="text" class="label">Text to analyze</label>
+                <textarea
+                    id="text"
+                    name="text"
+                    rows="12"
+                    placeholder="Paste article copy, landing-page text, blog content, product descriptions, email copy, documentation, or raw HTML here..."
+                >{{ text }}</textarea>
+
+                <div class="form-actions">
+                    <button type="submit">Analyze text</button>
+                    <button type="button" class="action-button secondary" id="sampleBtn">Load sample</button>
+                    <button type="button" class="action-button secondary" id="clearBtn">Clear</button>
+                    <span class="helper">Minimum recommended length: 25 words</span>
+                </div>
+            </form>
+
+            {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+        </section>
+
+        {% if result %}
+        <section class="results-grid">
+            <article class="card span-2">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Overview</p>
+                        <h2>Quick interpretation</h2>
+                    </div>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi {{ result.readability.reading_ease|score_class('reading_ease') }}">
+                        <span class="kpi-label">Reading ease</span>
+                        <strong>{{ result.readability.reading_ease }}</strong>
+                        <span class="kpi-note">{{ result.guidance.reading_ease_label }}</span>
+                    </div>
+
+                    <div class="kpi {{ result.readability.fk_grade|score_class('fk_grade') }}">
+                        <span class="kpi-label">Grade level</span>
+                        <strong>{{ result.readability.fk_grade }}</strong>
+                        <span class="kpi-note">{{ result.guidance.grade_label }}</span>
+                    </div>
+
+                    <div class="kpi {{ result.sentiment_score|score_class('sentiment') }}">
+                        <span class="kpi-label">Sentiment</span>
+                        <strong>{{ result.sentiment_score }}</strong>
+                        <span class="kpi-note">{{ result.sentiment_label }}</span>
+                    </div>
+
+                    <div class="kpi neutral">
+                        <span class="kpi-label">Read time</span>
+                        <strong>{{ result.counts.estimated_read_time_minutes }} min</strong>
+                        <span class="kpi-note">Based on ~200 wpm</span>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <h3>Quick tip</h3>
+                    <p>{{ result.guidance.quick_tip }}</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Counts</p>
+                        <h2>Text structure</h2>
+                    </div>
+                </div>
+
+                <dl class="metric-list">
+                    <div><dt>Words</dt><dd>{{ result.counts.words }}</dd></div>
+                    <div><dt>Sentences</dt><dd>{{ result.counts.sentences }}</dd></div>
+                    <div><dt>Syllables</dt><dd>{{ result.counts.syllables }}</dd></div>
+                    <div><dt>Characters</dt><dd>{{ result.counts.characters }}</dd></div>
+                    <div><dt>Avg words / sentence</dt><dd>{{ result.counts.avg_words_per_sentence }}</dd></div>
+                    <div><dt>Avg syllables / word</dt><dd>{{ result.counts.avg_syllables_per_word }}</dd></div>
+                </dl>
+            </article>
+
+            <article class="card">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Metrics</p>
+                        <h2>Readability scores</h2>
+                    </div>
+                </div>
+
+                <dl class="metric-list compact">
+                    <div><dt>Flesch-Kincaid Grade</dt><dd>{{ result.readability.fk_grade }}</dd></div>
+                    <div><dt>Flesch Reading Ease</dt><dd>{{ result.readability.reading_ease }}</dd></div>
+                    <div><dt>Gunning Fog</dt><dd>{{ result.readability.gunning_fog }}</dd></div>
+                    <div><dt>Coleman-Liau</dt><dd>{{ result.readability.coleman_liau }}</dd></div>
+                    <div><dt>SMOG</dt><dd>{{ result.readability.smog }}</dd></div>
+                    <div><dt>ARI</dt><dd>{{ result.readability.ari }}</dd></div>
+                </dl>
+            </article>
+
+            <article class="card span-2">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Summary</p>
+                        <h2>Lightweight extractive summary</h2>
+                    </div>
+
+                    <div class="section-actions">
+                        <button type="button" class="action-button secondary" data-copy-target="summaryText">Copy summary</button>
+                    </div>
+                </div>
+
+                <p class="summary-text" id="summaryText">{{ result.summary }}</p>
+            </article>
+
+            <article class="card span-2">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Cleaned input</p>
+                        <h2>Text used for analysis</h2>
+                    </div>
+
+                    <div class="section-actions">
+                        <button type="button" class="action-button secondary" data-copy-target="cleanText">Copy text</button>
+                    </div>
+                </div>
+
+                <div class="clean-text" id="cleanText">{{ result.cleaned_text }}</div>
+            </article>
+        </section>
+        {% endif %}
+
+        <section class="card info-card">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">Reference</p>
+                    <h2>Metric guide and interpretation</h2>
+                </div>
+            </div>
+
+            <div class="info-grid metrics-guide">
+                <div>
+                    <h3>Flesch Reading Ease</h3>
+                    <p>This score estimates how easy a passage is to read on a 100-point scale. Higher scores mean the writing is easier to understand, while lower scores usually point to longer sentences and more complex word choices.</p>
+                    <p><strong>Quick rule:</strong> 90+ is very easy, 60–80 is comfortable for general audiences, and below 50 often feels dense or technical.</p>
+                </div>
+
+                <div>
+                    <h3>Flesch-Kincaid Grade</h3>
+                    <p>This score estimates the U.S. school grade level a reader may need to understand the text. Lower numbers are easier. It is one of the most practical metrics for web copy, blog posts, and customer-facing writing.</p>
+                    <p><strong>Quick rule:</strong> Around grade 6–8 is often ideal for broad audiences. Grade 9–12 reads more advanced. Higher than that can feel academic or highly technical.</p>
+                </div>
+
+                <div>
+                    <h3>Gunning Fog</h3>
+                    <p>Gunning Fog focuses on sentence length and complex words with three or more syllables. It is helpful when you want to spot writing that may feel heavy, formal, or harder to scan quickly.</p>
+                    <p><strong>Quick rule:</strong> Around 8–12 is common for clear public writing. Higher scores often mean the copy could benefit from shorter sentences or simpler wording.</p>
+                </div>
+
+                <div>
+                    <h3>Coleman-Liau Index</h3>
+                    <p>This score estimates difficulty using letters per word and sentences per word count rather than syllables. It can help confirm whether the overall wording is compact and readable.</p>
+                    <p><strong>Quick rule:</strong> Lower scores usually mean more approachable text. If this climbs too high, your word choices may be too dense for quick reading.</p>
+                </div>
+
+                <div>
+                    <h3>SMOG Index</h3>
+                    <p>SMOG estimates reading level by focusing heavily on polysyllabic words. It is often used when you want to check whether educational or instructional content may be too advanced for the intended audience.</p>
+                    <p><strong>Quick rule:</strong> Lower is easier. A rising SMOG score usually means the writing contains too many long, technical, or specialized terms.</p>
+                </div>
+
+                <div>
+                    <h3>ARI</h3>
+                    <p>The Automated Readability Index uses characters per word and words per sentence to estimate reading difficulty. It is a useful second opinion alongside Flesch-Kincaid and Coleman-Liau.</p>
+                    <p><strong>Quick rule:</strong> Lower values suggest easier copy. Higher values often mean long words, longer sentences, or both.</p>
+                </div>
+
+                <div>
+                    <h3>Text structure metrics</h3>
+                    <p>Word count, sentence count, syllables, characters, average words per sentence, and average syllables per word help explain why the readability scores landed where they did.</p>
+                    <p><strong>What to watch:</strong> Long sentences and high syllables per word usually reduce readability first. Tightening sentence length often gives the quickest improvement.</p>
+                </div>
+
+                <div>
+                    <h3>Read time and sentiment</h3>
+                    <p>Read time gives a quick estimate of how long the content takes to read at a typical pace. The sentiment score is a lightweight directional signal based on positive and negative word balance, not a deep language model.</p>
+                    <p><strong>Best use:</strong> Treat sentiment as a soft clue about tone, and use readability metrics as the main decision-makers for editing.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p>
+                Built by
+                <a href="https://www.greenteedesign.com/" target="_blank" rel="noopener noreferrer">Green Tee Design</a>
+                | Trevor Elliott {{ current_year }}
+            </p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
